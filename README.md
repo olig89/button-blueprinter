@@ -169,3 +169,7 @@ Button Blueprinter.
 ## Development
 
 See `CLAUDE.md`.
+
+## More integrations
+
+Part of a small family of Home Assistant integrations, built the same way and made to work together: see them all at [olivergill.com/home-assistant](https://olivergill.com/home-assistant/).
