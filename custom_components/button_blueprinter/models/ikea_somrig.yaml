@@ -1,0 +1,25 @@
+# IKEA SOMRIG shortcut button (E2213), through Zigbee2MQTT's own messages.
+# Two buttons, one dot and two dots. Each says 1_/2_ initial_press, short_release,
+# double_press, long_press, long_release. A single press is initial_press then
+# short_release; a double press is initial_press then double_press, with no
+# short_release (as on the SYMFONISK gen 2's dots), so short_release is the tap.
+# [to check on the device] that a double press sends no short_release.
+id: ikea_somrig
+name: SOMRIG shortcut button
+maker: IKEA
+input: zigbee2mqtt
+match: [E2213]
+picture: {width: 44, height: 72, radius: 14, colour: "#ece8e1", ink: "#4a4a4a"}
+looks: [label, icon]
+controls:
+  - {id: b1, name: One dot,  shape: rect, x: 5, y: 5,  w: 34, h: 30, gestures: [press, double_press, long_press, long_press_release]}
+  - {id: b2, name: Two dots, shape: rect, x: 5, y: 37, w: 34, h: 30, gestures: [press, double_press, long_press, long_press_release]}
+actions:
+  1_short_release: {control: b1, gesture: press}
+  1_double_press: {control: b1, gesture: double_press}
+  1_long_press: {control: b1, gesture: long_press}
+  1_long_release: {control: b1, gesture: long_press_release}
+  2_short_release: {control: b2, gesture: press}
+  2_double_press: {control: b2, gesture: double_press}
+  2_long_press: {control: b2, gesture: long_press}
+  2_long_release: {control: b2, gesture: long_press_release}

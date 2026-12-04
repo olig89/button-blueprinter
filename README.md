@@ -57,6 +57,8 @@ new way.
 | IKEA BILRESA dual button | `ikea_bilresa_dual_button.yaml` | `ikea_bilresa` integration (v0.6.0+) |
 | Senic Nuimo | `senic_nuimo.yaml` | `nuimo` integration's event entity |
 | Aqara Cube T1 Pro | `aqara_cube_t1_pro.yaml` | Zigbee2MQTT's own messages (face up, rotate angle) |
+| IKEA SOMRIG shortcut button | `ikea_somrig.yaml` | Zigbee2MQTT's own messages |
+| IKEA SYMFONISK sound remote, gen 2 | `ikea_symfonisk_gen2.yaml` | Zigbee2MQTT's own messages |
 
 The IKEA TRÅDFRI remote, shortcut button and STYRBAR are left out on purpose:
 adding one later is the test that a new model needs only one file.

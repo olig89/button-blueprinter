@@ -1,0 +1,38 @@
+# IKEA SYMFONISK sound remote, gen 2 (E2123), through Zigbee2MQTT's own messages.
+# Play is "play_pause" on firmware 1.0.35 and "toggle" before it: both are mapped.
+# The volume buttons say volume_up / volume_down, and volume_up_hold /
+# volume_down_hold once when held. The dot buttons (firmware 1.0.32 and later)
+# say dots_N_ initial_press, short_release, double_press, long_press,
+# long_release; a double press sends no short_release, so short_release is the tap.
+id: ikea_symfonisk_gen2
+name: SYMFONISK sound remote, gen 2
+maker: IKEA
+input: zigbee2mqtt
+match: [E2123]
+picture: {width: 80, height: 100, radius: 16, colour: "#f2f0ec", ink: "#444444"}
+looks: [label, icon]
+controls:
+  - {id: volume_up,   name: Volume up,   shape: rect,   x: 28, y: 6,  w: 24, h: 18, gestures: [press, long_press]}
+  - {id: previous,    name: Previous,    shape: rect,   x: 6,  y: 28, w: 18, h: 24, gestures: [press]}
+  - {id: play,        name: Play/pause,  shape: circle, cx: 40, cy: 40, r: 13, gestures: [press]}
+  - {id: next,        name: Next,        shape: rect,   x: 56, y: 28, w: 18, h: 24, gestures: [press]}
+  - {id: volume_down, name: Volume down, shape: rect,   x: 28, y: 56, w: 24, h: 18, gestures: [press, long_press]}
+  - {id: dot_1,       name: One dot,     shape: circle, cx: 26, cy: 88, r: 8, gestures: [press, double_press, long_press, long_press_release]}
+  - {id: dot_2,       name: Two dots,    shape: circle, cx: 54, cy: 88, r: 8, gestures: [press, double_press, long_press, long_press_release]}
+actions:
+  play_pause: {control: play, gesture: press}
+  toggle: {control: play, gesture: press}
+  track_next: {control: next, gesture: press}
+  track_previous: {control: previous, gesture: press}
+  volume_up: {control: volume_up, gesture: press}
+  volume_down: {control: volume_down, gesture: press}
+  volume_up_hold: {control: volume_up, gesture: long_press}
+  volume_down_hold: {control: volume_down, gesture: long_press}
+  dots_1_short_release: {control: dot_1, gesture: press}
+  dots_1_double_press: {control: dot_1, gesture: double_press}
+  dots_1_long_press: {control: dot_1, gesture: long_press}
+  dots_1_long_release: {control: dot_1, gesture: long_press_release}
+  dots_2_short_release: {control: dot_2, gesture: press}
+  dots_2_double_press: {control: dot_2, gesture: double_press}
+  dots_2_long_press: {control: dot_2, gesture: long_press}
+  dots_2_long_release: {control: dot_2, gesture: long_press_release}

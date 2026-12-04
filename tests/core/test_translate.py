@@ -47,3 +47,23 @@ def test_cube_side_picks_the_face_and_angle_is_steps():
     assert from_event(slot, "rotate_left", {"action_angle": -9.3}) == Gesture("rotate", "turn_left", 1)
     assert from_event(slot, "shake", {"side": 1}) == Gesture("cube", "shake")
     assert from_event(slot, "1_min_inactivity", {}) is None
+
+
+def test_somrig_short_release_is_the_tap_and_initial_press_is_ignored():
+    slot = model("ikea_somrig").slots[0]
+    assert from_event(slot, "1_initial_press", {}) is None
+    assert from_event(slot, "1_short_release", {}) == Gesture("b1", "press")
+    assert from_event(slot, "2_double_press", {}) == Gesture("b2", "double_press")
+    assert from_event(slot, "2_long_press", {}) == Gesture("b2", "long_press")
+    assert from_event(slot, "2_long_release", {}) == Gesture("b2", "long_press_release")
+
+
+def test_symfonisk_gen2_play_on_either_firmware_and_the_dots():
+    slot = model("ikea_symfonisk_gen2").slots[0]
+    assert from_event(slot, "play_pause", {}) == Gesture("play", "press")
+    assert from_event(slot, "toggle", {}) == Gesture("play", "press")
+    assert from_event(slot, "track_previous", {}) == Gesture("previous", "press")
+    assert from_event(slot, "volume_down_hold", {}) == Gesture("volume_down", "long_press")
+    assert from_event(slot, "dots_1_initial_press", {}) is None
+    assert from_event(slot, "dots_1_short_release", {}) == Gesture("dot_1", "press")
+    assert from_event(slot, "dots_2_double_press", {}) == Gesture("dot_2", "double_press")
